@@ -1,0 +1,70 @@
+DROP TABLE IF EXISTS salaries;
+
+-- Creates a table to store salary data for different job roles in data-related fields
+CREATE TABLE salaries (
+    work_year INT,
+    experience_level VARCHAR(5),
+    employment_type VARCHAR(5),
+    job_title VARCHAR(100),
+    salary_usd NUMERIC
+);
+
+-- Inserts sample salary records for different roles, experience levels, and compensation values
+INSERT INTO salaries VALUES
+(2023,'SE','FT','Principal Data Scientist',85847),
+(2023,'MI','CT','ML Engineer',30000),
+(2023,'MI','CT','ML Engineer',25500),
+(2023,'SE','FT','Data Scientist',175000),
+(2023,'SE','FT','Data Scientist',120000),
+(2023,'SE','FT','Applied Scientist',222200),
+(2023,'SE','FT','Applied Scientist',136000),
+(2023,'SE','FT','Data Scientist',219000),
+(2023,'SE','FT','Data Scientist',141000),
+(2023,'SE','FT','Data Scientist',147100),
+(2023,'SE','FT','Data Scientist',90700),
+(2023,'SE','FT','Data Analyst',130000),
+(2023,'SE','FT','Data Analyst',100000),
+(2023,'EN','FT','Applied Scientist',213660),
+(2023,'EN','FT','Applied Scientist',130760);
+
+-- Calculates key salary statistics per job title:
+-- number of records, average salary, minimum and maximum salary
+SELECT
+    job_title,
+    COUNT(*) AS total_records,
+    ROUND(AVG(salary_usd), 2) AS avg_salary,
+    MIN(salary_usd) AS min_salary,
+    MAX(salary_usd) AS max_salary
+FROM salaries
+GROUP BY job_title
+ORDER BY avg_salary DESC;
+
+-- Computes average salary grouped by experience level
+-- This helps compare compensation across seniority levels
+SELECT
+    experience_level,
+    COUNT(*) AS total_people,
+    ROUND(AVG(salary_usd), 2) AS avg_salary_by_level
+FROM salaries
+GROUP BY experience_level
+ORDER BY avg_salary_by_level DESC;
+
+-- Retrieves the top 3 highest salary records across all roles
+-- Useful for identifying extreme values or top earners
+SELECT
+    job_title,
+    experience_level,
+    salary_usd
+FROM salaries
+ORDER BY salary_usd DESC
+LIMIT 3;
+
+-- Filters dataset to show only Data Scientist roles
+-- and sorts them by salary in descending order
+SELECT
+    job_title,
+    experience_level,
+    salary_usd
+FROM salaries
+WHERE job_title = 'Data Scientist'
+ORDER BY salary_usd DESC;
